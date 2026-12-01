@@ -1,5 +1,9 @@
 <div align="center">
 
+<a href="https://decath-clone-rag.vercel.app">
+  <img src="docs/images/sports-companion-hero.png" width="1000" alt="Decathlon clone — Find your next move. A RAG sports companion, with blue running and badminton gear." />
+</a>
+
 <img src="decath-mobile/public/decathlon-logo.svg" width="170" alt="Decathlon" />
 
 # Decathlon clone · RAG sports companion
@@ -28,18 +32,21 @@ I built this project to bring that decision into one place: **ask, check the evi
 
 ## A look inside
 
+<img src="docs/screenshots/desktop-current.jpg" width="1000" alt="Desktop storefront showing the sports catalogue, product cards and shopping navigation" />
+
+**One companion, from the first question to the next adventure.** Explore the store on desktop, then take your plans with you on mobile.
+
 | Plan your purchases | Explore Gear Lab | Remember your fit |
 |:---:|:---:|:---:|
 | <img src="docs/screenshots/mobile-plan-setup.jpg" width="260" alt="Mobile training-plan setup with sport, timing, budget and ownership controls" /> | <img src="docs/screenshots/mobile-lab-refined.jpg" width="260" alt="Mobile Gear Lab with activity editing and readable tool selection" /> | <img src="docs/screenshots/fit-memories-mobile.jpg" width="260" alt="Fit memories with a real catalogue item and a link to camera preview" /> |
 
 Phones have dedicated layouts, including separate **Set up / Weekly plan** views. Desktop keeps settings and results side by side. [Open the full gallery →](docs/SCREENSHOTS.md)
 
-<details>
-<summary>See the desktop adventure planner</summary>
+### Your next adventure, planned
 
 <img src="docs/screenshots/adventure-companion-desktop.jpg" width="1000" alt="Desktop adventure planner with activity choices, budget and a catalogue-based kit summary" />
 
-</details>
+Pick an activity, reuse the gear you own and see a kit that fits your budget.
 
 ## What you can do
 

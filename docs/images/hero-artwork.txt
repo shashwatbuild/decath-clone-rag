@@ -1,0 +1,9 @@
+README cover artwork
+Asset: sports-companion-hero.png
+Created: 2026-12-01
+Method: built-in image generation tool.
+This is conceptual cover artwork. The interface images linked from the README
+remain actual app captures; the cover does not depict catalogue inventory.
+
+Generation prompt:
+Use case: ads-marketing. Create a premium GitHub README hero banner for a personal software project called 'Decathlon clone', a RAG sports shopping companion. Wide landscape 2:1 composition, polished editorial sports campaign art direction. Deep midnight navy background, vivid cobalt and restrained icy blue highlights. Left half: large exquisitely typeset clean white sans serif headline exactly 'Find your next move.' Below it small clear text exactly 'A RAG sports companion'. Upper left small eyebrow exactly 'DECATHLON CLONE'. Bottom left small text exactly 'GEAR. GUIDANCE. GO.' Right half: striking photoreal studio still-life of an electric blue running shoe, a badminton racket and shuttlecock, and a refined hiking backpack, diagonally composed at different depths with soft dramatic lighting and subtle flowing trajectory lines. Tactile materials, luminous edges, tasteful negative space, art-directed high-end athletic product photography. Harmonious typography with generous margins at least 7 percent from all edges; headline remains fully inside left half, all gear in right half. No invented app screenshots, no phone mockups, no extra text, no watermark, no official Decathlon logo, no affiliation claims. This is conceptual cover artwork, not a screenshot. Make it beautiful, confident, clean and highly legible when displayed at 1000px wide.
