@@ -27,8 +27,8 @@ function SearchInner() {
         <button type="button" onClick={() => router.back()} aria-label="Back"><IconBack className="w-7 h-7" /></button>
         <div className="flex-1 flex items-center gap-2 border border-line rounded-full px-4 py-2.5">
           <IconSearch className="w-5 h-5 text-muted" />
-          <input autoFocus value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Search products, sports…"
-            className="flex-1 outline-none text-[16px]" />
+          <input autoFocus aria-label="Search products and sports" enterKeyHint="search" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Search products, sports…"
+            className="min-w-0 w-full flex-1 outline-none text-[16px]" />
         </div>
       </form>
       <h2 className="px-4 pt-5 pb-2 font-semibold">Popular categories</h2>

@@ -8,7 +8,7 @@ import { COUPONS, cartTotals } from "@/lib/pricing";
 import { TopBar } from "@/components/ui";
 
 export default function CartPage() {
-  const { cart, setQty, removeFromCart, toggleWish, showToast } = useStore();
+  const { cart, wishlist, setQty, removeFromCart, toggleWish, showToast } = useStore();
   const [code, setCode] = useState("");
   const [applied, setApplied] = useState<string | null>(() => {
     try { return localStorage.getItem("dc.coupon"); } catch { return null; }
@@ -47,12 +47,12 @@ export default function CartPage() {
                 <span className="font-bold">{inr(l.p.price * l.qty)}</span>
                 {l.p.mrp > l.p.price && <s className="text-[13px] text-muted">{inr(l.p.mrp * l.qty)}</s>}
               </div>
-              <div className="flex items-center gap-3 mt-2">
-                <select value={l.qty} onChange={(e) => setQty(l.id, l.size, Number(e.target.value))} className="border border-line rounded px-2 py-1 text-sm">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2">
+                <select aria-label={`Quantity for ${l.p.shortName}`} value={l.qty} onChange={(e) => setQty(l.id, l.size, Number(e.target.value))} className="min-h-11 border border-line rounded-lg px-2 py-1 text-sm">
                   {Array.from({ length: 10 }, (_, i) => <option key={i} value={i + 1}>Qty {i + 1}</option>)}
                 </select>
-                <button className="text-sm text-muted underline" onClick={() => removeFromCart(l.id, l.size)}>Remove</button>
-                <button className="text-sm text-brand underline" onClick={() => { toggleWish(l.id); removeFromCart(l.id, l.size); showToast("Moved to wishlist"); }}>Move to wishlist</button>
+                <button className="min-h-11 text-sm text-muted underline" onClick={() => { removeFromCart(l.id, l.size); showToast("Removed from cart"); }}>Remove</button>
+                <button className="min-h-11 text-sm text-brand underline" onClick={() => { if (!wishlist.includes(l.id)) toggleWish(l.id); removeFromCart(l.id, l.size); showToast("Moved to wishlist"); }}>Move to wishlist</button>
               </div>
             </div>
           </div>
@@ -63,8 +63,8 @@ export default function CartPage() {
       <div className="bg-white rounded-2xl border border-line mx-4 lg:mx-0 mt-3 lg:mt-0 p-5">
         <h2 className="font-semibold">Apply coupon</h2>
         <div className="flex gap-2 mt-3">
-          <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="Enter code (try NC100)"
-            className="flex-1 border border-line rounded-lg px-3 py-2.5 outline-none focus:border-brand" />
+          <input aria-label="Coupon code" value={code} onChange={(e) => setCode(e.target.value.toUpperCase().trim())} placeholder="Try NC100"
+            className="min-w-0 w-full flex-1 border border-line rounded-lg px-3 py-2.5 outline-none focus:border-brand" />
           <button onClick={() => {
             const c = COUPONS[code];
             if (!c) return showToast("Invalid coupon");

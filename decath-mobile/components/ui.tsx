@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useStore } from "@/lib/store";
 import { sentenceCase } from "@/lib/presentation";
 import { SHOP_LINKS } from "@/lib/products";
@@ -121,14 +121,15 @@ export function DeliveryBar() {
       <button onClick={() => { setDraft(pincode); setOpen(true); }}
         className="w-full max-w-[1280px] mx-auto flex items-center gap-2.5 px-3 lg:px-4 py-2 text-left">
         <span className="w-7 h-7 rounded-md border border-line grid place-items-center text-brand"><IconPin className="w-4 h-4" /></span>
-        <span className="text-[14px] truncate">Delivery to <b className="font-semibold">{pincode}, Pune, Maharashtra</b></span>
+        <span className="text-[14px] truncate">Delivery to <b className="font-semibold">{pincode}{pincode === "411001" ? ", Pune, Maharashtra" : ""}</b></span>
         <IconChevronDown className="w-5 h-5 ml-auto shrink-0 lg:ml-1" />
       </button>
       </div>
       <BottomSheet open={open} onClose={() => setOpen(false)} title="Enter delivery pincode">
-        <input value={draft} onChange={(e) => setDraft(e.target.value.replace(/\D/g, "").slice(0, 6))} inputMode="numeric"
+        <label htmlFor="delivery-pincode" className="block text-sm text-muted mb-2">6-digit Indian pincode</label>
+        <input id="delivery-pincode" autoComplete="postal-code" value={draft} onChange={(e) => setDraft(e.target.value.replace(/\D/g, "").slice(0, 6))} inputMode="numeric"
           className="w-full border border-line rounded-lg px-4 py-3 text-base outline-none focus:border-brand" placeholder="6-digit pincode" />
-        <button disabled={draft.length !== 6}
+        <button disabled={!/^[1-9]\d{5}$/.test(draft)}
           onClick={() => { setPincode(draft); setOpen(false); showToast("Delivery pincode updated"); }}
           className="mt-4 w-full bg-brand disabled:opacity-40 text-white rounded-full py-3 font-semibold">Apply</button>
       </BottomSheet>
@@ -158,25 +159,45 @@ export function Stars({ value, size = 16 }: { value: number; size?: number }) {
 }
 
 export function BottomSheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+  useEffect(() => {
+    const el = dialog.current;
+    if (!open || !el) return;
+    const scroll = el.closest<HTMLElement>(".phone-scroll");
+    const bodyOverflow = document.body.style.overflow;
+    const scrollOverflow = scroll?.style.overflow;
+    el.showModal();
+    document.body.style.overflow = "hidden";
+    if (scroll) scroll.style.overflow = "hidden";
+    return () => {
+      el.close();
+      document.body.style.overflow = bodyOverflow;
+      if (scroll) scroll.style.overflow = scrollOverflow ?? "";
+    };
+  }, [open]);
   return (
-    <div className={`fixed inset-0 z-50 ${open ? "" : "pointer-events-none"}`} aria-hidden={!open}>
-      <div onClick={onClose} className={`absolute inset-0 bg-black/40 transition-opacity ${open ? "opacity-100" : "opacity-0"}`} />
-      <div className={`absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] bg-white rounded-t-3xl p-6 pb-8 transition-transform duration-300 max-h-[calc(var(--app-h)*0.85)] overflow-y-auto ${open ? "translate-y-0" : "translate-y-full"}`}>
+    <dialog ref={dialog} aria-labelledby={titleId} className="app-sheet"
+      onCancel={(event) => { event.preventDefault(); onClose(); }}
+      onClick={(event) => {
+        if (event.target !== event.currentTarget) return;
+        const bounds = event.currentTarget.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) onClose();
+      }}>
         <div className="flex items-center mb-4">
-          <h2 className="text-lg font-semibold">{title}</h2>
-          <button onClick={onClose} className="ml-auto p-1" aria-label="Close"><IconClose /></button>
+          <h2 id={titleId} className="text-lg font-semibold">{title}</h2>
+          <button type="button" onClick={onClose} className="ml-auto w-11 h-11 shrink-0 grid place-items-center rounded-full hover:bg-brand-soft" aria-label={`Close ${title}`}><IconClose /></button>
         </div>
         {children}
-      </div>
-    </div>
+    </dialog>
   );
 }
 
 export function Toast() {
   const { toast } = useStore();
   return (
-    <div className={`fixed bottom-28 left-1/2 -translate-x-1/2 z-[60] transition-all ${toast ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"}`}>
-      <div className="bg-ink text-white text-sm px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap">{toast}</div>
+    <div role="status" aria-live="polite" aria-atomic="true" className={`toast-message fixed bottom-28 left-1/2 -translate-x-1/2 z-[60] pointer-events-none transition-[opacity,transform] ${toast ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"}`}>
+      <div className="bg-ink text-white text-sm px-4 py-2.5 rounded-2xl shadow-lg text-center">{toast}</div>
     </div>
   );
 }

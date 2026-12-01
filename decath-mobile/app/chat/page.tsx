@@ -42,6 +42,8 @@ function ChatInner() {
   const { messages, setMessages, input, setInput, busy, setBusy, source, setSource, session, setSession, pendingStart, handledLinks, request, ready: memoryReady, error: memoryError, clear: clearChat } = useChatMemory();
   const focus = focusId ? getProduct(focusId) : undefined;
   const endRef = useRef<HTMLDivElement>(null);
+  const followLatest = useRef(true);
+  const [showLatest, setShowLatest] = useState(false);
   const pending = useRef<ChatMessage | null>(null);
   const { addToCart, showToast, cart } = useStore();
   /** The guided shopping session: one source of truth for brief, comparison and Undo */
@@ -67,7 +69,9 @@ function ChatInner() {
   // Scroll only the message list. scrollIntoView would also scroll the page (and any window the chat is embedded in).
   useEffect(() => {
     const list = endRef.current?.parentElement;
-    list?.scrollTo({ top: list.scrollHeight, behavior: "smooth" });
+    // Stream updates should not repeatedly restart an animated scroll or pull
+    // someone away from an earlier answer they are reading.
+    if (followLatest.current) list?.scrollTo({ top: list.scrollHeight, behavior: "auto" });
   }, [messages, busy]);
 
   useEffect(() => {
@@ -211,6 +215,8 @@ function ChatInner() {
   async function send(text: string, opts: { productId?: string } = {}) {
     const msg = text.trim().slice(0, 1000);
     if (!msg || busy || !memoryReady) return;
+    followLatest.current = true;
+    setShowLatest(false);
     setInput("");
     const assistantMsgs = [...messages].reverse().filter((m) => m.role === "assistant");
     const lastProducts = assistantMsgs.find((m) => m.products?.length)?.products ?? [];
@@ -357,7 +363,12 @@ function ChatInner() {
       </header>
 
       {memoryError && <p role="status" className="lab-notice mx-3 my-2">{memoryError}</p>}
-      <div className="chat-messages min-h-0 flex-1 overflow-y-auto px-3 py-5 space-y-5 lg:mx-0 lg:max-w-none lg:w-full lg:px-6">
+      <div onScroll={(event) => {
+        const list = event.currentTarget;
+        const nearBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 100;
+        followLatest.current = nearBottom;
+        setShowLatest(!nearBottom);
+      }} aria-label="Conversation" tabIndex={0} className="chat-messages min-h-0 flex-1 overflow-y-auto px-3 py-5 space-y-5 lg:mx-0 lg:max-w-none lg:w-full lg:px-6">
         {messages.map((m, i) => (
           <div key={i}>
             <Bubble m={m} onSuggest={(t) => send(t)} isLast={i === messages.length - 1}
@@ -386,7 +397,7 @@ function ChatInner() {
           </div>
         ))}
         {busy && (
-          <div className="flex items-end gap-2">
+          <div role="status" aria-label="Assistant is replying" className="flex items-end gap-2">
             <Avatar />
             <div className="bg-[#E4E6EA] rounded-3xl px-5 py-4 flex gap-1">
               {[0, 1, 2].map((d) => <span key={d} className="w-2 h-2 rounded-full bg-[#888] animate-bounce" style={{ animationDelay: `${d * 120}ms` }} />)}
@@ -396,10 +407,12 @@ function ChatInner() {
         <div ref={endRef} />
       </div>
 
+      {showLatest && <button type="button" className="self-center my-2 min-h-11 rounded-full border border-line bg-white px-5 text-sm font-semibold text-brand shadow-sm"
+        onClick={() => { followLatest.current = true; setShowLatest(false); const list = endRef.current?.parentElement; list?.scrollTo({ top: list.scrollHeight, behavior: "auto" }); }}>Back to latest message</button>}
       <form onSubmit={(e) => { e.preventDefault(); send(input); }} className="shrink-0 border-t border-line px-4 pt-4 pb-3 bg-white lg:mx-0 lg:max-w-none lg:w-full lg:px-6">
         <div className="flex items-center gap-3">
           <Link href="/" aria-label="Home" className="text-[#555]"><IconHome className="w-8 h-8" /></Link>
-          <input value={input} onChange={(e) => setInput(e.target.value)} maxLength={1000} placeholder="Type or speak your message"
+          <input aria-label="Message the shopping assistant" enterKeyHint="send" value={input} onChange={(e) => setInput(e.target.value)} maxLength={1000} placeholder="Type or speak your message"
             className="flex-1 min-w-0 border border-[#ccc] rounded-full px-5 py-3.5 text-[16px] outline-none focus:border-brand" />
           <VoiceButton disabled={busy} onText={(t) => setInput((cur) => (cur ? cur + " " : "") + t)} />
           <button type="submit" disabled={!input.trim() || busy} aria-label="Send" className="text-brand disabled:text-[#aaa]"><IconSend className="w-8 h-8" /></button>

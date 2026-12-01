@@ -802,3 +802,48 @@ body {
 .plan-mobile-anchor { display:none; }
 @media(max-width:1023px) { .plan-mobile-anchor { display:block; height:1px; } }
 @media(max-width:1023px) { .lab-workspace-toolbar { display:none; } }
+
+/* Shared interaction polish, including controls rendered in the modal top layer. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+}
+:where(button, a, input, select, textarea) {
+  touch-action: manipulation;
+}
+:where(button, a) {
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+button:disabled { cursor: not-allowed; }
+.app-sheet {
+  position: fixed;
+  inset: auto 0 0;
+  margin: 0 auto;
+  width: min(100%, 440px);
+  max-width: 100%;
+  max-height: 85dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--color-line);
+  border-bottom: 0;
+  border-radius: 24px 24px 0 0;
+  padding: 20px 24px max(24px, env(safe-area-inset-bottom));
+  color: var(--color-ink);
+  background: white;
+  box-shadow: 0 -12px 48px #10101014;
+}
+.app-sheet::backdrop { background: rgb(16 16 16 / 45%); }
+.app-sheet[open] { animation: sheet-enter 180ms ease-out; }
+.toast-message { width: max-content; max-width: calc(100% - 32px); overflow-wrap: anywhere; }
+@keyframes sheet-enter { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@media (min-width: 1024px) {
+  .app-sheet { inset: 0; margin: auto; width: 480px; border-bottom: 1px solid var(--color-line); border-radius: 24px; }
+}
+@media (max-width: 639px) {
+  .bottom-bar { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+  :where(input:not([type=checkbox]):not([type=radio]), select, textarea) { font-size: 16px; }
+  .site-header .h-14 :where(a, button) { min-width: 40px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

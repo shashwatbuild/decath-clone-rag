@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useStore } from "@/lib/store";
 import { discountPct, img, inr } from "@/lib/products";
 import type { ProductLite } from "@/lib/types";
@@ -16,6 +17,7 @@ export function Tag({ tag, className = "" }: { tag: string | null; className?: s
 }
 
 export default function ProductCard({ p, compact = false }: { p: CardProduct; compact?: boolean }) {
+  const router = useRouter();
   const { wishlist, toggleWish, addToCart, showToast } = useStore();
   const wished = wishlist.includes(p.id);
   const off = discountPct(p);
@@ -57,13 +59,13 @@ export default function ProductCard({ p, compact = false }: { p: CardProduct; co
               className="w-11 h-11 border border-line rounded-xl grid place-items-center shrink-0 hover:bg-brand-soft">
               <IconHeart className={`w-5 h-5 ${wished ? "text-brand" : ""}`} filled={wished} />
             </button>
-            <button aria-label="Add to cart"
+            <button aria-label={needsSize ? `Choose size for ${p.shortName}` : `Add ${p.shortName} to cart`}
               onClick={() => {
-                if (needsSize) { window.location.href = `/p/${p.id}#size`; return; }
+                if (needsSize) { router.push(`/p/${p.id}#size`); return; }
                 addToCart(p.id, p.sizes?.[0] ?? null); showToast("Added to cart");
               }}
               className="flex-1 min-w-11 h-11 border border-brand/20 text-brand bg-brand-soft/40 rounded-xl grid place-items-center shrink-0 hover:bg-brand-soft">
-              <IconBasketPlus />
+              <span className="flex items-center justify-center gap-1.5 px-1 text-xs font-semibold"><IconBasketPlus className="w-5 h-5 shrink-0" />{needsSize ? "Choose size" : "Add to cart"}</span>
             </button>
             </div>
           </div>

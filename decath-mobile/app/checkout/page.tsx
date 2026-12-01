@@ -6,7 +6,7 @@ import { getProduct, img, inr } from "@/lib/products";
 import { useStore } from "@/lib/store";
 import { cartTotals } from "@/lib/pricing";
 import { DEMO_TOP_UP, getBalance, payWithWallet, placeCodOrder, topUpDemo, type Order } from "@/lib/wallet";
-import { TopBar } from "@/components/ui";
+import { BottomSheet, TopBar } from "@/components/ui";
 
 type Method = "wallet" | "cod";
 
@@ -124,10 +124,7 @@ export default function CheckoutPage() {
         >Continue</button>
       </div>
 
-      {confirming && (
-        <div className="fixed inset-0 z-40 bg-black/40 flex items-end lg:items-center justify-center" role="dialog" aria-modal="true" aria-label="Confirm payment">
-          <div className="w-full max-w-[440px] bg-white rounded-t-2xl lg:rounded-2xl p-5">
-            <p className="text-lg font-semibold">Confirm your payment</p>
+      <BottomSheet open={confirming} onClose={() => setConfirming(false)} title="Confirm your payment">
             <p className="text-muted mt-2">
               {method === "wallet"
                 ? <>Pay <b>{inr(pay)}</b> from your demo wallet. Balance after: <b>{inr((balance ?? 0) - pay)}</b>.</>
@@ -136,11 +133,9 @@ export default function CheckoutPage() {
             <p className="text-xs text-muted mt-2">Demo only: no real money moves.</p>
             <div className="flex gap-3 mt-5">
               <button onClick={() => setConfirming(false)} className="flex-1 h-12 rounded-full border border-line font-medium">Cancel</button>
-              <button onClick={placeOrder} className="flex-1 h-12 rounded-full bg-brand text-white font-medium">Confirm and pay</button>
+              <button onClick={placeOrder} className="flex-1 h-12 rounded-full bg-brand text-white font-medium">{method === "wallet" ? "Confirm and pay" : "Place demo order"}</button>
             </div>
-          </div>
-        </div>
-      )}
+      </BottomSheet>
     </main>
   );
 }

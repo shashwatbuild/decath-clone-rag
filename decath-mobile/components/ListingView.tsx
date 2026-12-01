@@ -60,10 +60,12 @@ export default function ListingView({ title, items, empty }: { title: string; it
   }, [items, sort, cat, minRating, onlyTag, genders, brands, bands]);
 
   const filterCount = brands.length + bands.length + (minRating ? 1 : 0) + (onlyTag ? 1 : 0);
+  const hasFilters = filterCount > 0 || genders.length > 0 || cat !== null;
+  const clearFilters = () => { setBrands([]); setBands([]); setGenders([]); setMinRating(false); setOnlyTag(null); setCat(null); };
   const toggle = <T,>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
 
   const Chip = ({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) => (
-    <button onClick={onClick}
+    <button onClick={onClick} aria-pressed={on}
       className={`shrink-0 rounded-full border px-5 py-2.5 text-[15px] ${on ? "border-brand bg-brand-soft text-brand" : "border-line bg-white"}`}>
       {children}
     </button>
@@ -95,17 +97,17 @@ export default function ListingView({ title, items, empty }: { title: string; it
         {allBrands.map((b) => <Check key={b} label={b} checked={brands.includes(b)} onChange={() => setBrands(toggle(brands, b))} />)}
         <h2 className="font-semibold mt-5 mb-1">Rating</h2>
         <Check label="4★ & above" checked={minRating} onChange={() => setMinRating(!minRating)} />
-        {(filterCount > 0 || genders.length > 0) && (
-          <button onClick={() => { setBrands([]); setBands([]); setGenders([]); setMinRating(false); setOnlyTag(null); }}
+        {hasFilters && (
+          <button onClick={clearFilters}
             className="mt-5 w-full border border-ink rounded-full py-2.5 font-semibold text-[15px]">Clear all</button>
         )}
       </aside>
       <div className="flex-1 min-w-0">
 
       {allCats.length > 1 && (
-        <div className="flex gap-2 overflow-x-auto no-scrollbar px-4 pt-3 lg:px-0 lg:flex-wrap lg:overflow-visible" role="tablist" aria-label="Categories">
+        <div className="flex gap-2 overflow-x-auto no-scrollbar px-4 pt-3 lg:px-0 lg:flex-wrap lg:overflow-visible" role="group" aria-label="Categories">
           {[null, ...allCats].map((c) => (
-            <button key={c ?? "all"} role="tab" aria-selected={cat === c} onClick={() => setCat(c)}
+            <button key={c ?? "all"} aria-pressed={cat === c} onClick={() => setCat(c)}
               className={`shrink-0 rounded-md px-4 py-2 text-[14px] font-medium ${cat === c ? "bg-ink text-white" : "bg-[#F5F4F5]"}`}>
               {c ?? "All"}
             </button>
@@ -123,14 +125,20 @@ export default function ListingView({ title, items, empty }: { title: string; it
 
       <CouponBanner />
 
-      <p className="px-4 lg:px-0 pt-5 pb-3 text-[13px] text-muted">{shown.length} product{shown.length === 1 ? "" : "s"}</p>
+      <div className="flex items-center justify-between gap-3 px-4 lg:px-0 pt-5 pb-3">
+        <p role="status" aria-live="polite" className="text-[13px] text-muted">{shown.length} product{shown.length === 1 ? "" : "s"}</p>
+        {hasFilters && <button onClick={clearFilters} className="text-sm text-brand font-semibold min-h-11">Clear filters</button>}
+      </div>
 
       {shown.length ? (
         <div className="catalog-grid grid grid-cols-2 lg:grid-cols-3 gap-3 lg:gap-4 px-4 lg:px-0">
           {shown.map((p) => <ProductCard key={p.id} p={toCard(p)} />)}
         </div>
       ) : (
-        empty ?? <p className="px-6 py-16 text-center text-muted">No products match these filters.</p>
+        <div className="mx-4 lg:mx-0 rounded-2xl border border-line bg-white text-center px-5 py-10">
+          {items.length === 0 && empty ? empty : <><h2 className="text-lg font-semibold">No matching products</h2><p className="text-sm text-muted mt-2">Try clearing your filters to see more options.</p></>}
+          {hasFilters && <button onClick={clearFilters} className="mt-5 bg-brand text-white rounded-full px-6 py-3 font-semibold">Clear filters</button>}
+        </div>
       )}
       </div>
       </div>

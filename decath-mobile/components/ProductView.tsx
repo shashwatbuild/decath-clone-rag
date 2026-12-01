@@ -36,7 +36,8 @@ export default function ProductView({ p, fbt, similar, breakdown, reviews, aspec
   const onAdd = () => {
     if (p.sizes.length > 1 && !size) {
       setSizeError(true);
-      sizeRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      sizeRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      sizeRef.current?.querySelector<HTMLButtonElement>("button")?.focus({ preventScroll: true });
       return;
     }
     addToCart(p.id, size);
@@ -118,7 +119,7 @@ export default function ProductView({ p, fbt, similar, breakdown, reviews, aspec
           )}
           <div className="flex gap-2 overflow-x-auto no-scrollbar mt-3">
             {p.sizes.map((s) => (
-              <button key={s} onClick={() => { setSize(s); setSizeError(false); }}
+              <button key={s} aria-pressed={size === s} onClick={() => { setSize(s); setSizeError(false); }}
                 className={`shrink-0 min-w-[78px] px-3 h-[54px] border text-[16px] ${size === s ? "border-brand border-2 bg-brand-soft" : "border-[#9a9a9a]"}`}>
                 {s}
               </button>
@@ -216,7 +217,7 @@ function Gallery({ p }: { p: Product }) {
   const ref = useRef<HTMLDivElement>(null);
   const go = (i: number) => {
     setIdx(i);
-    ref.current?.scrollTo({ left: i * ref.current.clientWidth, behavior: "smooth" });
+    ref.current?.scrollTo({ left: i * ref.current.clientWidth, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
   return (
     <div>
