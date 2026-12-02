@@ -27,6 +27,17 @@ await test('Grounding rejects changed numbers, fake citations, missing citations
  assert(G.verifyGrounding('**Returns**\nYou can return most products within 30 days of delivery [1].',p).supported);
  for(const s of ['You can return products within 300 days [1].','You can return products within 30 days [9].','Returns are always guaranteed.','You cannot return most products within 30 days of delivery [1].','This product cures chronic back pain permanently [1].'])assert.equal(G.verifyGrounding(s,p).supported,false,s);
 });
+await test('Negation is judged against the matching sentence, not the whole passage',()=>{
+ const p=[{n:1,title:'Payment',text:'Checkout offers a demo wallet with simulated money. The assistant never pays for you.\nSome products are not returnable.'}];
+ for(const s of ['Checkout offers a demo wallet with simulated money [1].','The assistant never pays for you [1].'])assert(G.verifyGrounding(s,p).supported,s);
+ for(const s of ['The assistant pays for you [1].','Checkout does not offer a demo wallet with simulated money [1].',"Checkout doesn't offer a demo wallet with simulated money [1]."])assert.equal(G.verifyGrounding(s,p).reason,'uncertain-negation',s);
+});
+await test('Sentences copied from the app\'s own cited answers pass the grounding check',()=>{
+ for(const q of ['how to choose a badminton racket','feather vs plastic shuttlecock','what is the return policy','what is drop in running shoes','how thick should a yoga mat be','do I need a hydration belt','how long does delivery take','how many litres backpack for 3 day trek']){
+  const a=A.knowledgeAnswer(q,[]);assert(a,q);
+  for(const line of a.text.split('\n').filter(l=>l.startsWith('- '))){const r=G.verifyGrounding(line.slice(2),a.passages);assert(r.supported,`${r.reason}: ${line}`);}
+ }
+});
 await test('Dense fusion obeys explicit source and product restrictions',()=>{
  const other=H.allDocs().find(d=>d.source==='product'&&d.ref!=='8515767');
  const result=H.search('racket',{source:'product',productIds:['8515767'],semantic:new Map([[other.id,.99]])});

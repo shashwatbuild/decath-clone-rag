@@ -6,6 +6,21 @@ const GENERIC = new Set('yes no here there their these those your our also only 
 const tokens = (s: string) => new Set(baseTokens(s).map(stem).filter(t => t.length > 2 && !GENERIC.has(t)));
 const numbers = (s: string) => s.match(/\d+(?:[,.]\d+)*/g)?.map(n => n.replace(/,/g, '')) ?? [];
 
+const negated = (s: string) => /\b(?:not|never|cannot|no)\b|n['’]t\b/i.test(s);
+
+/**
+ * Whether the claim agrees on negation with the evidence it paraphrases: only the source sentence(s) sharing the
+ * most words with it count, so an unrelated "not" elsewhere in the passage doesn't reject a true claim.
+ */
+function samePolarity(claim: string, want: string[], evidence: string[]): boolean {
+  const scored = evidence.flatMap(text => text.split(/\n+|(?<=[.!?])\s+/)).filter(s => s.trim()).map(s => {
+    const have = tokens(s);
+    return { s, score: want.filter(t => have.has(t)).length };
+  });
+  const best = Math.max(0, ...scored.map(x => x.score));
+  return best > 0 && scored.some(x => x.score === best && negated(x.s) === negated(claim));
+}
+
 /** Conservative lexical gate, not an entailment model. Reject uncertain paraphrases rather than display unsupported claims. */
 export function verifyGrounding(text: string, passages: Passage[]): { supported: boolean; reason: string } {
   if (!text.trim()) return { supported: false, reason: 'empty' };
@@ -18,12 +33,13 @@ export function verifyGrounding(text: string, passages: Passage[]): { supported:
     const cites = [...block.matchAll(/\[(\d+)\]/g)].map(m => Number(m[1]));
     if (!cites.length || cites.some(n => !sources.has(n))) return { supported: false, reason: 'missing-or-invalid-citation' };
     const body = block.replace(/\[\d+\]/g, '').replace(/[*_>#]/g, '');
-    const evidence = cites.map(n => sources.get(n)!.text).join(' ');
+    const cited = cites.map(n => sources.get(n)!.text);
+    const evidence = cited.join(' ');
     const have = tokens(evidence), want = [...tokens(body)];
     if (numbers(body).some(n => !numbers(evidence).includes(n))) return { supported: false, reason: 'unsupported-number' };
-    // Negation changes a claim even when nearly every word is copied.
-    if (/\b(?:not|never|cannot|can't|no)\b/i.test(body) !== /\b(?:not|never|cannot|can't|no)\b/i.test(evidence)) return { supported: false, reason: 'uncertain-negation' };
     if (!want.length || want.filter(t => have.has(t)).length / want.length < .75) return { supported: false, reason: 'insufficient-source-overlap' };
+    // Negation changes a claim even when nearly every word is copied.
+    if (!samePolarity(body, want, cited)) return { supported: false, reason: 'uncertain-negation' };
     claims++;
   }
   return { supported: claims > 0, reason: claims ? 'supported-by-lexical-check' : 'no-claims' };
