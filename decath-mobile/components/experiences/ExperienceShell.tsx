@@ -6,9 +6,9 @@ import { useExperiences } from "@/lib/experiences/store";
 import type { Goal } from "@/lib/plan";
 import type { ReactNode } from "react";
 export const PATHS = [
-  { href: "/adventures", label: "Plan an adventure" },
-  { href: "/try-sport", label: "Try a sport" },
-  { href: "/fit", label: "My fit memories" },
+  { href: "/adventures", label: "Plan an adventure", short: "Adventure" },
+  { href: "/try-sport", label: "Try a sport", short: "Try a sport" },
+  { href: "/fit", label: "My fit memories", short: "My fit" },
 ];
 export default function ExperienceShell({
   active,
@@ -35,7 +35,8 @@ export default function ExperienceShell({
               href={p.href}
               aria-current={active === p.href ? "page" : undefined}
             >
-              {p.label}
+              <span className="lg:hidden">{p.short}</span>
+              <span className="hidden lg:inline">{p.label}</span>
             </Link>
           ))}
         </nav>

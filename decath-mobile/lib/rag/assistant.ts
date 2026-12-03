@@ -228,13 +228,23 @@ function bestNamed(segment: string): { p: Product; score: number } | null {
   return best;
 }
 
+/** A model code such as "BR 100": each half is too common to identify a product, the pair is not. */
+function codeNamed(segment: string): Product | null {
+  for (const [, letters, digits] of segment.toLowerCase().matchAll(/\b([a-z]{2,5})[\s-]?(\d{2,4})\b/g)) {
+    const code = new RegExp(`\\b${letters}[\\s-]?${digits}\\b`, "i");
+    const hits = products.filter((p) => code.test(p.shortName));
+    if (hits.length === 1) return hits[0];
+  }
+  return null;
+}
+
 /** Products the shopper names, in order. Splits "A vs B", "A and B", "A, B". */
 export function namedProducts(text: string): Product[] {
   const segments = text.split(/\s+(?:vs\.?|versus|and|or|with|&)\s+|,|\bor\b/i).filter((s) => s.trim());
   const found: Product[] = [];
   for (const seg of segments.length > 1 ? segments : [text]) {
-    const hit = bestNamed(seg);
-    if (hit && !found.includes(hit.p)) found.push(hit.p);
+    const hit = codeNamed(seg) ?? bestNamed(seg)?.p;
+    if (hit && !found.includes(hit)) found.push(hit);
   }
   return found;
 }
@@ -351,7 +361,19 @@ export function respond(req: ChatRequest, retrieval: Pick<AnswerOptions, "semant
   // Compare
   if (RE.compare.test(lower)) {
     const pool = named.length >= 2 ? named : named.length === 1 ? [named[0], ...ctx.filter((p) => p !== named[0])] : ctx.length >= 2 ? ctx : list.length >= 2 ? list : page ? [page] : [];
-    return compare(pool, tokens, lower, cats);
+    if (pool.length >= 2) return compare(pool, tokens, lower, cats);
+    // "compare the first two" with nothing on screen: stay with the one kind of product the shopper asked
+    // about, within the budget they gave. Never mix categories such as mats and pants.
+    let kinds = cats, budget: PriceRange | null = range;
+    if (!pool.length && (followed || cats.length !== 1)) {
+      for (const turn of [...(req.history ?? [])].reverse().filter((t) => t.role === "user")) {
+        const earlier = parsePrice(turn.text);
+        const found = detectCategories(tokenize(earlier.rest));
+        if (found.length === 1) { kinds = found; budget = range ?? earlier.range; break; }
+      }
+    }
+    if (!pool.length && kinds.length > 1) kinds = [];
+    return compare(pool, tokens, lower, kinds, budget);
   }
 
   // Store questions that aren't about one product
@@ -597,11 +619,13 @@ function answerAboutProduct(p: Product, msg: string, lower: string): Reply {
   return done(`I don't have that detail for the **${n}**.\n\nHere's what I do know: ${p.madeFor || p.description}`, ["What sizes are available?", "What is it made of?"]);
 }
 
-function compare(pool: Product[], tokens: string[], lower: string, cats: string[]): Reply {
+function compare(pool: Product[], tokens: string[], lower: string, cats: string[], budget: PriceRange | null = null): Reply {
   let ps = [...pool];
   if (ps.length < 2) {
     let candidates = cats.length ? products.filter((p) => cats.includes(p.category)) : ps.length ? products.filter((p) => p.category === ps[0].category) : [];
     candidates = candidates.filter((p) => !ps.includes(p));
+    const within = candidates.filter((p) => (budget?.max === undefined || p.price <= budget.max) && (budget?.min === undefined || p.price >= budget.min));
+    if (within.length >= 2 - ps.length) candidates = within;
     const beginner = tokens.includes("beginners");
     ps = [...ps, ...(beginner ? [...candidates].sort((a, b) => beginnerScore(b) - beginnerScore(a)) : sortBy(candidates, "best"))].slice(0, 2);
   }

@@ -6,7 +6,7 @@
   --color-ink: #101010;
   --color-line: #e1e0df;
   --color-muted: #616161;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", var(--font-inter), system-ui, sans-serif;
 }
 
 /* --app-h = height of the app's screen. Full viewport on a real phone; the phone screen inside the frame. */
@@ -842,8 +842,274 @@ button:disabled { cursor: not-allowed; }
 @media (max-width: 639px) {
   .bottom-bar { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
   :where(input:not([type=checkbox]):not([type=radio]), select, textarea) { font-size: 16px; }
-  .site-header .h-14 :where(a, button) { min-width: 40px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .site-header .h-14 :where(a, button):not(.hidden) { min-width: 40px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- App-style mobile layer (below the desktop breakpoint) ---------- */
+.mobile-tabbar { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); background:#fff; border-top:1px solid var(--color-line); padding:6px 4px max(8px,env(safe-area-inset-bottom)); }
+.mobile-tabbar a { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:48px; font-size:11px; line-height:1.2; color:var(--color-muted); white-space:nowrap; }
+.mobile-tabbar a>span { display:grid; place-items:center; width:48px; height:28px; border-radius:14px; }
+.mobile-tabbar a[aria-current=page] { color:var(--color-brand); font-weight:600; }
+.mobile-tabbar a[aria-current=page]>span { background:var(--color-brand-soft); }
+.mobile-tabbar b { position:absolute; top:-2px; right:6px; display:grid; place-items:center; min-width:16px; height:16px; padding:0 4px; border-radius:8px; background:var(--color-brand); color:#fff; font-size:10px; }
+@media (min-width:640px) and (max-width:1023px) { .mobile-tabbar { padding-bottom:20px; } }
+@media (min-width:1024px) { .mobile-tabbar { display:none; } }
+@media (max-width:1023px) {
+  /* room for the tab bar; the assistant has its own tab there, so the floating button is not needed */
+  body:has(.mobile-tabbar) main { padding-bottom:96px; }
+  body:has(.mobile-tabbar) .chat-fab { display:none; }
+  .experience-nav { width:100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; }
+  .experience-nav a { white-space:nowrap; padding:8px 4px; font-size:13px; min-height:44px; }
+  .experience-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .experience-steps button { flex-direction:column; align-items:center; justify-content:flex-start; gap:6px; padding:0; text-align:center; font-size:12px; line-height:1.35; }
+  /* the header badge sits inside the bar instead of being clipped by the top edge */
+  .site-header .h-14 a>span.absolute { top:2px; right:-4px; }
+}
+@media (max-width:1023px) {
+  /* one cart per screen: the tab bar carries it */
+  body:has(.mobile-tabbar) .site-header .h-14 a[aria-label=Cart] { display:none; }
+  .fit-product-stage { align-items:start; }
+}
+
+/* ---------- Apple-style polish (phone and tablet) ----------
+   One 16px edge for everything, large titles, grouped grey background, borderless cards,
+   segmented controls and translucent bars. SF Pro comes from the system on Apple devices. */
+body { letter-spacing:-.006em; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+@media (max-width:1023px) {
+  .experience-page,.lab-workspace,.planning-page,.fitting-page { background:#f2f2f7; }
+  .site-header { background:rgb(255 255 255 / .86); -webkit-backdrop-filter:saturate(180%) blur(20px); backdrop-filter:saturate(180%) blur(20px); }
+  .site-header .h-14 { padding-inline:8px; }
+  .site-header h1 { font-size:17px; letter-spacing:-.02em; }
+  .site-header .border-b { border-color:rgb(60 60 67 / .12); }
+  .site-header button span.w-7 { border:0; background:var(--color-brand-soft); }
+  .mobile-tabbar { background:rgb(249 249 249 / .9); -webkit-backdrop-filter:saturate(180%) blur(20px); backdrop-filter:saturate(180%) blur(20px); border-top:.5px solid rgb(60 60 67 / .29); }
+  .mobile-tabbar a { font-size:10px; font-weight:500; }
+  .mobile-tabbar a>span,.mobile-tabbar a[aria-current=page]>span { background:none; height:26px; }
+
+  /* shared edge */
+  .experience-container,.planning-page .tool-page-content,.lab-workspace .tool-page-content,.fitting-heading,.fitting-layout { padding-inline:16px; margin-inline:0; }
+  .experience-intro,.tool-mobile-intro,.fitting-heading { padding-inline:16px; }
+  .experience-intro,.tool-mobile-intro { padding-inline:0; }
+
+  /* large titles */
+  .experience-intro h2,.tool-mobile-intro h2,.fitting-heading h2 { font-size:28px; font-weight:700; letter-spacing:-.022em; line-height:1.18; }
+  .experience-intro h2 br { display:none; }
+  .experience-intro>p,.tool-mobile-intro>p,.fitting-heading p { font-size:15px; line-height:1.45; color:#6c6c70; margin-top:6px; }
+  .experience-card h3,.lab-workspace .lab-panel h2,.planning-page .tool-card h2 { font-size:20px; font-weight:600; letter-spacing:-.018em; line-height:1.25; }
+
+  /* grouped cards */
+  .experience-card,.lab-workspace .lab-panel,.planning-page .tool-card,.fitting-page .lab-panel,.fitting-mirror { border:0; border-radius:18px; box-shadow:0 1px 2px rgb(0 0 0 / .04); padding:16px; }
+  .fitting-mirror { padding:0; }
+  .experience-layout,.experience-aside { gap:16px; }
+
+  /* segmented controls */
+  .experience-nav,.experience-segmented,.plan-mobile-views { background:rgb(118 118 128 / .12); border:0; border-radius:10px; padding:2px; gap:2px; }
+  .experience-nav a,.experience-segmented button,.plan-mobile-views button { min-height:36px; border-radius:8px; font-size:13px; font-weight:500; color:#1c1c1e; }
+  .experience-nav a[aria-current=page],.experience-segmented button[aria-pressed=true],.plan-mobile-views button[aria-pressed=true] { background:#fff; color:#1c1c1e; font-weight:600; box-shadow:0 3px 8px rgb(0 0 0 / .1),0 1px 1px rgb(0 0 0 / .04); }
+
+  /* controls */
+  .experience-page .lab-input,.lab-workspace .lab-input,.planning-page .lab-input,.fitting-page .lab-input { min-height:48px; border:0; border-radius:12px; background:#f2f2f7; font-size:16px; }
+  .experience-page .lab-button,.lab-workspace .lab-button,.planning-page .lab-button,.fitting-page .lab-button,.tool-primary,.fitting-start,.experience-actions .tool-primary { border-radius:14px; min-height:48px; font-weight:600; letter-spacing:-.01em; }
+  .experience-sports button,.plan-choice { border-radius:14px; }
+}
+@media (max-width:1023px) {
+  .lab-workspace .lab-tab-select .lab-input { background-color:#fff; box-shadow:0 1px 2px rgb(0 0 0 / .04); padding-inline:14px; }
+}
+
+/* ---------- Smaller, airier type on phones ---------- */
+@media (max-width:1023px) {
+  .app-shell .text-\[11px\] { font-size:10.5px; }
+  .app-shell .text-\[12px\] { font-size:11px; }
+  .app-shell .text-\[12\.5px\] { font-size:11.5px; }
+  .app-shell .text-\[13px\] { font-size:12px; }
+  .app-shell .text-\[13\.5px\] { font-size:12.5px; }
+  .app-shell .text-\[14px\] { font-size:13px; }
+  .app-shell .text-\[14\.5px\] { font-size:13px; }
+  .app-shell .text-\[15px\] { font-size:13.5px; }
+  .app-shell .text-\[15\.5px\] { font-size:14px; }
+  .app-shell .text-\[16px\] { font-size:14.5px; }
+  .app-shell .text-\[17px\] { font-size:15px; }
+  .app-shell .text-\[18px\] { font-size:16px; }
+  .app-shell .text-\[19px\] { font-size:16.5px; }
+  .app-shell .text-\[20px\] { font-size:17px; }
+  .app-shell .text-\[21px\] { font-size:18px; }
+  .app-shell .text-\[22px\] { font-size:19px; }
+  .app-shell .text-\[23px\] { font-size:19px; }
+  .app-shell .text-\[30px\] { font-size:24px; }
+  .app-shell .text-\[46px\] { font-size:34px; }
+  .app-shell .text-xs { font-size:11px; }
+  .app-shell .text-sm { font-size:13px; }
+  .app-shell .text-base { font-size:14.5px; }
+  .app-shell .text-lg { font-size:16px; }
+  .app-shell .text-xl { font-size:17px; }
+  .app-shell .text-2xl { font-size:20px; }
+  .app-shell .text-3xl { font-size:24px; }
+
+  /* new feature screens */
+  .app-shell .experience-intro h2,.app-shell .tool-mobile-intro h2,.app-shell .fitting-heading h2 { font-size:22px; }
+  .app-shell .experience-intro>p,.app-shell .tool-mobile-intro>p,.app-shell .fitting-heading p { font-size:13px; }
+  .app-shell .experience-card h3,.app-shell .lab-workspace .lab-panel h2,.app-shell .planning-page .tool-card h2,.app-shell .lab-tools-heading h2,.app-shell .lab-workspace aside h2 { font-size:16.5px; }
+  .app-shell .experience-page :where(p,label,legend,li,summary):not([class*="text-"],.bottom-bar *),.app-shell .lab-workspace :where(p,label,legend,li,summary):not([class*="text-"],.bottom-bar *),.app-shell .planning-page :where(p,label,legend,li,summary):not([class*="text-"],.bottom-bar *),.app-shell .fitting-page :where(p,label,legend,li,summary):not([class*="text-"],.bottom-bar *) { font-size:12.5px; }
+  .app-shell .experience-intro>p,.app-shell .tool-mobile-intro>p { font-size:13px; }
+  .app-shell .lab-button,.app-shell .tool-primary,.app-shell .fitting-start { font-size:13.5px; }
+  .app-shell .experience-sports button,.app-shell .plan-choice { font-size:13px; }
+  .app-shell .site-header h1 { font-size:15.5px; }
+  /* inputs stay 16px so iPhone Safari does not zoom on focus */
+  .app-shell :where(input,select,textarea) { font-size:16px; }
+}
+
+/* ---------- Buying plan: calmer layout ---------- */
+.plan-head { margin:0 0 20px; }
+.plan-head h2 { font-size:28px; font-weight:700; letter-spacing:-.022em; line-height:1.2; }
+.plan-head p { margin-top:6px; font-size:15px; color:var(--color-muted); }
+.plan-summary-label { font-size:13px; color:var(--color-muted); }
+.plan-summary-total { display:block; margin-top:4px; font-size:32px; font-weight:700; letter-spacing:-.025em; }
+.plan-meter { height:6px; margin-top:12px; overflow:hidden; border-radius:99px; background:#e9e9ee; }
+.plan-meter span { display:block; height:100%; border-radius:inherit; background:var(--color-brand); }
+.plan-meter-over span { background:#d98a1f; }
+.planning-page .plan-budget-status { margin-top:8px; padding:0; background:none; font-size:13px; }
+.plan-why { margin-top:4px; font-size:13px; color:var(--color-muted); }
+.plan-why summary { display:inline-flex; align-items:center; min-height:32px; color:var(--color-brand); cursor:pointer; list-style:none; }
+.plan-why summary::-webkit-details-marker { display:none; }
+.plan-why p { line-height:1.55; max-width:420px; }
+@media (max-width:1023px) {
+  .app-shell .plan-head { margin-bottom:14px; }
+  .app-shell .plan-head h2 { font-size:22px; }
+  .app-shell .planning-page .plan-head p { font-size:13px; }
+  .app-shell .plan-summary-total { font-size:26px; }
+}
+
+/* Buying plan rows, after Apple's store lists: thumbnail, text, small pill on one line */
+.plan-item { grid-template-columns:64px minmax(0,1fr) auto; column-gap:12px; align-items:center; }
+.plan-item-owned { grid-template-columns:1fr; }
+.plan-item-image { width:64px; height:64px; border-radius:14px; align-self:start; }
+.plan-item-action { grid-column:auto; width:auto; align-self:center; justify-self:end; }
+.plan-pill { display:inline-flex; align-items:center; justify-content:center; min-width:68px; min-height:34px; padding:0 14px; border-radius:99px; background:#eef0f8; color:var(--color-brand); font-size:13px; font-weight:700; position:relative; }
+.plan-pill::after { content:""; position:absolute; inset:-5px 0; }
+.plan-pill-done { background:none; color:#37644c; }
+.plan-product-name { margin-top:2px; font-weight:600; }
+.plan-item-price { margin-top:2px; }
+@media (max-width:1023px) {
+  .planning-page .plan-item { grid-template-columns:64px minmax(0,1fr) auto; padding:14px 0; }
+  .planning-page .plan-item-owned { grid-template-columns:1fr; }
+  .planning-page .plan-item-action { grid-column:auto; width:auto; }
+  .planning-page .plan-week-items { margin-top:10px; }
+  .planning-page .plan-why summary { min-height:28px; }
+  /* one spacing step between every block */
+  .planning-page .plan-layout,.planning-page .plan-results { margin:0; }
+  .planning-page .plan-mobile-views { margin-bottom:12px; }
+  .planning-page .plan-timeline { margin-top:12px; gap:12px; }
+  /* gear you own: one grouped list with hairlines */
+  .planning-page .plan-owned { grid-template-columns:1fr; gap:0; overflow:hidden; border-radius:12px; background:#f2f2f7; }
+  .planning-page .plan-owned>label,.planning-page .plan-owned>label.plan-owned-selected { flex-direction:row-reverse; justify-content:space-between; min-height:46px; padding:0 14px; border:0; border-radius:0; background:none; }
+  .planning-page .plan-owned>label+label { border-top:.5px solid rgb(60 60 67 / .18); }
+  .planning-page .plan-choice { min-height:44px; border:0; border-radius:12px; background:#f2f2f7; }
+  .planning-page .plan-choice-active { background:var(--color-brand); color:#fff; }
+  .planning-page .plan-field { margin-top:20px; }
+}
+@media (max-width:1023px) {
+  /* sticky tabs need a solid fill, or the page shows through while scrolling */
+  .planning-page .plan-mobile-views { background:#e4e4e9; box-shadow:0 0 0 6px #f2f2f7; }
+}
+/* ---------- Same app style on the other new screens ---------- */
+@media (max-width:1023px) {
+  /* choices: soft grey blocks, brand ring when chosen */
+  .app-shell :is(.experience-sports,.trial-modes,.fit-size-grid,.fit-feelings,.trial-rating,.experience-chips) button { border:0; border-radius:12px; background:#f2f2f7; box-shadow:none; }
+  .app-shell .experience-sports button.is-selected,
+  .app-shell :is(.trial-modes,.fit-feelings,.trial-rating,.experience-chips) button[aria-pressed=true] { background:var(--color-brand-soft); box-shadow:inset 0 0 0 1.5px var(--color-brand); }
+  .app-shell .fit-size-grid button[aria-pressed=true] { background:var(--color-brand); color:#fff; }
+  .app-shell :is(.fit-size-grid,.experience-chips) { display:grid; gap:8px; }
+  .app-shell .fit-size-grid { grid-template-columns:repeat(auto-fit,minmax(52px,1fr)); }
+  .app-shell .experience-chips { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .app-shell .trial-modes { gap:8px; margin:12px 0; }
+  .app-shell .trial-modes button { min-height:0; padding:14px 44px 14px 14px; }
+  .app-shell .trial-modes strong { margin:0 0 4px; }
+
+  /* lists: one grouped block with hairlines */
+  .app-shell :is(.adventure-owned,.experience-checklist) { display:grid; grid-template-columns:1fr; gap:0; overflow:hidden; border-radius:12px; background:#f2f2f7; }
+  .app-shell .adventure-owned label { min-height:60px; padding:10px 14px; border:0; border-radius:0; }
+  .app-shell .experience-checklist label { align-items:center; padding:10px 14px; }
+  .app-shell :is(.adventure-owned,.experience-checklist) label+label { border-top:.5px solid rgb(60 60 67 / .18); }
+
+  /* product row on My fit */
+  .app-shell .fit-product-stage { grid-template-columns:88px minmax(0,1fr); gap:12px; margin:16px 0; align-items:center; }
+  .app-shell .fit-product-image { height:104px; border-radius:14px; }
+  .app-shell .fit-product-stage .lab-button { min-height:34px; margin-top:8px; padding:0 14px; border:0; border-radius:99px; background:#eef0f8; font-size:12px; }
+
+  .app-shell .trial-discovery { gap:6px; margin:16px 0; padding:14px; border-radius:12px; background:#f2f2f7; }
+  .app-shell .trial-discovery>span { color:#1c1c1e; font-weight:600; }
+  .app-shell .trial-discovery>a { justify-self:start; background:#fff; border:0; }
+  .app-shell .trial-borrow-note { border-radius:12px; }
+  .app-shell .adventure-scene { border-radius:14px; }
+  .app-shell .lab-workspace .lab-panel .lab-panel,.app-shell .lab-stats>div { border:0; border-radius:12px; background:#f2f2f7; box-shadow:none; }
+}
+
+/* ---------- Live fitting room ---------- */
+.fit-room { display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:24px; align-items:start; max-width:1180px; margin:0 auto; padding:20px 16px 48px; }
+.fit-room-mirror { position:sticky; top:180px; min-width:0; }
+.fit-room-stage { position:relative; height:min(72vh,720px); overflow:hidden; border-radius:24px; background:#0f1115; color:#fff; }
+.fit-room-canvas { width:100%; height:calc(100% - 128px); object-fit:contain; }
+.fit-room-welcome { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:24px; text-align:center; }
+.fit-room-welcome img { width:128px; height:160px; object-fit:cover; border-radius:18px; margin-bottom:8px; background:#fff; }
+.fit-room-welcome h2 { font-size:24px; font-weight:700; letter-spacing:-.02em; }
+.fit-room-welcome p,.fit-room-welcome>span { font-size:13px; color:#a7adba; }
+.fit-room-welcome>span { font-size:11px; margin-top:4px; }
+.fit-room-primary { display:flex; align-items:center; justify-content:center; width:100%; min-height:48px; border-radius:14px; background:var(--color-brand); color:#fff; font-size:14px; font-weight:600; cursor:pointer; transition:transform .12s,opacity .2s; }
+.fit-room-primary:active,.fit-room-shutter:active { transform:scale(.97); }
+.fit-room-primary:disabled { opacity:.45; cursor:default; }
+.fit-room-welcome .fit-room-primary { max-width:260px; margin-top:12px; background:#fff; color:#0f1115; }
+.fit-room-secondary { display:flex; align-items:center; justify-content:center; min-height:44px; padding:0 16px; font-size:13px; font-weight:600; color:var(--color-brand); cursor:pointer; }
+.fit-room-welcome .fit-room-secondary { color:#fff; }
+.fit-room-secondary:focus-within { outline:2px solid currentColor; border-radius:12px; }
+.fit-room-chip { display:inline-flex; align-items:center; justify-content:center; min-height:40px; min-width:40px; padding:0 14px; border-radius:99px; background:rgb(20 22 28 / .55); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); color:#fff; font-size:12px; font-weight:600; cursor:pointer; list-style:none; }
+.fit-room-chip::-webkit-details-marker { display:none; }
+.fit-room-chip[aria-pressed=true] { background:#fff; color:#0f1115; }
+.fit-room-close { position:absolute; top:12px; left:12px; padding:0; }
+.fit-room-mirror-toggle { position:absolute; top:12px; right:12px; }
+.fit-room-status { position:absolute; left:12px; right:12px; bottom:88px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; line-height:30px; color:#c9ced8; font-size:12px; text-align:center; }
+.fit-room-loading { position:absolute; top:70px; left:50%; transform:translateX(-50%); white-space:nowrap; font-size:12px; padding:7px 14px; border-radius:99px; background:#fff; color:#0f1115; }
+.fit-room-actions { position:absolute; left:0; right:0; bottom:14px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; justify-items:center; }
+.fit-room-shutter { width:64px; height:64px; padding:4px; border:3px solid #fff; border-radius:50%; transition:transform .12s; }
+.fit-room-shutter span { display:block; width:100%; height:100%; border-radius:50%; background:#fff; }
+.fit-room-side { display:grid; gap:12px; min-width:0; }
+.fit-room-card { min-width:0; padding:16px; border-radius:18px; background:#fff; box-shadow:0 1px 2px rgb(0 0 0 / .04); }
+.fit-room-filters { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; padding:2px; border-radius:10px; background:#ececf0; }
+.fit-room-filters button { min-height:34px; border-radius:8px; font-size:12px; font-weight:500; }
+.fit-room-filters button[aria-pressed=true] { background:#fff; font-weight:600; box-shadow:0 2px 6px rgb(0 0 0 / .1); }
+.fit-room-rail { display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x proximity; margin:12px -16px 0; padding:2px 16px 4px; scroll-padding:16px; scrollbar-width:none; }
+.fit-room-rail button { flex:0 0 76px; scroll-snap-align:start; text-align:center; font-size:12px; font-weight:600; }
+.fit-room-rail img { width:76px; height:94px; margin-bottom:4px; object-fit:cover; border-radius:14px; background:#f2f2f7; border:2px solid transparent; transition:border-color .15s,transform .15s; }
+.fit-room-rail button[aria-pressed=true] img { border-color:var(--color-brand); transform:scale(.96); }
+.fit-room-title { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+.fit-room-title h3 { font-size:16px; font-weight:600; letter-spacing:-.01em; }
+.fit-room-title strong { font-size:17px; }
+.fit-room-link { display:inline-block; padding:6px 0; font-size:12px; color:var(--color-brand); }
+.fit-room-sizes { display:grid; grid-template-columns:repeat(auto-fit,minmax(48px,1fr)); gap:8px; margin:10px 0 12px; }
+.fit-room-sizes button { min-height:44px; border-radius:12px; background:#f2f2f7; font-size:13px; font-weight:500; }
+.fit-room-sizes button[aria-pressed=true] { background:var(--color-brand); color:#fff; }
+.fit-room-card .fit-recall { margin:0; padding:0; border:0; background:none; }
+.fit-room-note { padding:0 4px; font-size:11px; color:#6c6c70; text-align:center; }
+.fit-room-shot { position:fixed; inset:0; z-index:60; display:grid; place-items:center; padding:20px; background:rgb(0 0 0 / .7); }
+.fit-room-shot>div { width:min(340px,100%); padding:14px; border-radius:22px; background:#fff; }
+.fit-room-shot img { width:100%; max-height:56vh; object-fit:contain; border-radius:14px; background:#0f1115; margin-bottom:12px; }
+.fit-room-shot .fit-room-secondary { width:100%; }
+@media (max-width:1023px) {
+  .fit-room { grid-template-columns:minmax(0,1fr); gap:12px; padding:12px 16px 24px; }
+  .fit-room-mirror { position:static; }
+  .fit-room-stage { height:min(54dvh,520px); min-height:380px; border-radius:20px; }
+}
+
+/* AI live try-on covers the stage */
+.fit-ai { position:absolute; inset:0; z-index:5; background:#0f1115; }
+.fit-ai>video { width:100%; height:calc(100% - 72px); object-fit:contain; }
+.fit-ai .fit-room-welcome p { max-width:300px; }
+.fit-ai-timer { position:absolute; top:12px; right:12px; }
+.fit-ai-bar { position:absolute; left:12px; right:12px; bottom:14px; display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:12px; color:#c9ced8; }
+.fit-ai .fit-room-close,.fit-ai .fit-ai-timer { z-index:2; }
+
+.fit-room-shot>div { max-height:calc(100dvh - 32px); overflow-y:auto; }
+.fit-room-shot .fit-room-note { margin:0 0 10px; line-height:1.5; }
+.fit-room-shot img { max-height:46vh; }

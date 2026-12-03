@@ -38,6 +38,13 @@ await test('Sentences copied from the app\'s own cited answers pass the groundin
   for(const line of a.text.split('\n').filter(l=>l.startsWith('- '))){const r=G.verifyGrounding(line.slice(2),a.passages);assert(r.supported,`${r.reason}: ${line}`);}
  }
 });
+await test('Only commands open the camera; questions mentioning "try on" are answered',()=>{
+ for(const s of ['try on','Try-on','open the camera preview','can I try on this t-shirt?','virtual try on','try on with my camera','show me the outfit preview'])assert(Q.isTryOnCommand(s),s);
+ for(const s of ['if I try on a t-shirt and it does not fit, can I return it?','can I try on shoes in the store before buying?','how does the camera preview work?','is the outfit preview private?'])assert.equal(Q.isTryOnCommand(s),false,s);
+});
+await test('Return questions that mention trying or fit lead with the return policy',()=>{
+ for(const q of ['if I try on a t-shirt and it does not fit, can I return it?','The shoes feel tight, can I exchange them?','how do I return a top that does not fit'])assert.equal(A.knowledgeAnswer(q,[])?.sources[0].id,'policy-returns',q);
+});
 await test('Dense fusion obeys explicit source and product restrictions',()=>{
  const other=H.allDocs().find(d=>d.source==='product'&&d.ref!=='8515767');
  const result=H.search('racket',{source:'product',productIds:['8515767'],semantic:new Map([[other.id,.99]])});
@@ -89,4 +96,15 @@ try{
   }finally{if(previousKey===undefined)delete process.env.GEMINI_API_KEY;else process.env.GEMINI_API_KEY=previousKey;process.env.LLM_PROVIDER='off';}
  });
 }finally{globalThis.fetch=originalFetch;for(const[k,v]of Object.entries(saved)){if(v===undefined)delete process.env[k];else process.env[k]=v;}await rm(temp,{recursive:true,force:true});}
+await test('Comparisons stay within one kind of product and recognise short model codes',async()=>{
+ const A=await jiti.import('@/lib/rag/assistant.ts'),S=await jiti.import('@/lib/advisor/session.ts'),{getProduct}=await jiti.import('@/lib/products.ts');
+ const history=[{role:'user',text:'Yoga mat under 1000'},{role:'assistant',text:'What type of yoga?'}];
+ const first=A.respond({message:'Compare the first two',history});
+ assert(first.compare);for(const p of first.compare.products){const full=getProduct(p.id);assert.equal(full.category,'Yoga Mats');}
+ for(const message of ['Compare BR 100 racket and BR 160 racket','Compare BR 100 and BR 160','BR 100 vs BR 160']){
+  assert.deepEqual(A.namedProducts(message).map(p=>p.shortName).sort(),['BR 100 Racket','BR 160 Racket']);
+  assert.equal(S.detectStart(message),null);
+  assert.deepEqual(A.respond({message}).compare.products.map(p=>p.shortName).sort(),['BR 100 Racket','BR 160 Racket']);
+ }
+});
 console.log(`\n${checks} advanced RAG checks passed (embedding fixtures; no paid calls)`);

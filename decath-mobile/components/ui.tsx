@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useStore } from "@/lib/store";
 import { sentenceCase } from "@/lib/presentation";
 import { SHOP_LINKS } from "@/lib/products";
+import MobileTabBar from "./MobileTabBar";
 import { IconBack, IconBell, IconCart, IconChevronDown, IconClose, IconHeart, IconPin, IconSearch, DecathlonMark, IconLab, IconPlan, IconCompass } from "./Icons";
 
 export function TopBar({ title, back = true, logo = false }: { title?: string; back?: boolean; logo?: boolean }) {
@@ -35,7 +36,7 @@ export function TopBar({ title, back = true, logo = false }: { title?: string; b
           ) : (
             <Link href="/search" aria-label="Search"><IconSearch className="w-[26px] h-[26px]" /></Link>
           )}
-          <Link href="/wishlist" aria-label="Wishlist" className="relative hidden sm:inline-flex">
+          <Link href="/wishlist" aria-label="Wishlist" className={`relative ${logo ? "inline-flex" : "hidden sm:inline-flex"}`}>
             <IconHeart className="w-[26px] h-[26px]" />
             {wishlist.length > 0 && <Badge n={wishlist.length} outline={logo} />}
           </Link>
@@ -47,6 +48,7 @@ export function TopBar({ title, back = true, logo = false }: { title?: string; b
       </div>
       <DeliveryBar />
     </header>
+    <MobileTabBar />
     {title && <h1 className="hidden lg:block max-w-[1280px] mx-auto w-full px-4 pt-6 pb-2 text-[30px] font-bold tracking-tight">{sentenceCase(title)}</h1>}
     </>
   );
@@ -74,7 +76,7 @@ function DesktopNav() {
         <nav className="ml-auto flex items-center gap-5" aria-label="Account and tools">
           <Link href="/adventures" className={icon}><IconCompass className="w-6 h-6" /><span>Explore</span></Link>
           <Link href="/lab" className={icon}><IconLab className="w-6 h-6" /><span>Gear lab</span></Link>
-          <Link href="/plan" className={`hidden xl:flex ${icon}`}><IconPlan className="w-6 h-6" /><span>Training plan</span></Link>
+          <Link href="/plan" className={`hidden xl:flex ${icon}`}><IconPlan className="w-6 h-6" /><span>Buying plan</span></Link>
           <Link href="/chat" className={icon}><DecathlonMark className="w-6 h-6" /><span>Assistant</span></Link>
           <Link href="/notifications" aria-label="Notifications" className={icon}><IconBell className="w-6 h-6" /><span>Alerts</span></Link>
           <Link href="/wishlist" aria-label="Wishlist" className={icon}>
@@ -206,7 +208,7 @@ export function ChatFab({ bottom = "bottom-28", context }: { bottom?: string; co
   const [hidden, setHidden] = useState(false);
   if (hidden) return null;
   return (
-    <div className={`fixed ${bottom} z-40 right-3 min-[441px]:max-[639px]:right-[calc(50vw-208px)]`}>
+    <div className={`chat-fab fixed ${bottom} z-40 right-3 min-[441px]:max-[639px]:right-[calc(50vw-208px)]`}>
       <button onClick={() => setHidden(true)} aria-label="Hide assistant"
         className="absolute -top-2 -left-3 w-7 h-7 rounded-full bg-gray-300/90 grid place-items-center z-10">
         <IconClose className="w-4 h-4 text-gray-700" />

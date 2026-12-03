@@ -84,7 +84,7 @@ async function handle(message: Input) {
         segmenter!.segmentForVideo(image,message.timestamp,result=>{
           const mask=result.categoryMask;if(!mask)return;
           maskWidth=mask.width;maskHeight=mask.height;const classes=mask.getAsUint8Array();occlusion=new Uint8ClampedArray(maskWidth*maskHeight*4);
-          for(let i=0;i<classes.length;i++) {const foreground=classes[i]===1 || classes[i]===2 || classes[i]===3 || classes[i]===5;occlusion[i*4+3]=foreground ? 255 : 0;}
+          for(let i=0;i<classes.length;i++) {const foreground=classes[i]===1 || classes[i]===2 || classes[i]===3 || classes[i]===5;occlusion[i*4+3]=foreground ? 255 : 0;if(classes[i]===2)occlusion[i*4]=255;}
         });
       }
       scope.postMessage({type:message.mode==="mask"?"mask":"frame",id:message.id,timestamp:message.timestamp,points,occlusion:occlusion?.buffer,maskWidth,maskHeight,inferenceMs:Math.round(performance.now()-started)},occlusion?[occlusion.buffer]:[]);

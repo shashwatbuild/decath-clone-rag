@@ -66,3 +66,37 @@ export function drawMesh(ctx: CanvasRenderingContext2D, image: CanvasImageSource
     drawTriangle(ctx,image,vertices[r][c+1],vertices[r+1][c+1],vertices[r+1][c]);
   }
 }
+
+/** Bare skin stays in front of the garment only along the forearms and hands. Skin on the
+ * shoulders and upper arms must go underneath, or it cuts the sleeves away. Mask pixels with
+ * red=255 are body skin; face and hair are left untouched. */
+export function keepForegroundSkin(data: Uint8ClampedArray, width: number, height: number, points: Point[]): Uint8ClampedArray {
+  const out = new Uint8ClampedArray(data);
+  const at = (i: number) => ({ x: points[i].x*width, y: points[i].y*height });
+  const span = visible(points[11]) && visible(points[12]) ? length(at(11), at(12)) : width*.3;
+  const arms: [Vec, Vec][] = [];
+  for (const [elbow, wrist, finger] of [[13,15,19],[14,16,20]]) {
+    if (!visible(points[elbow]) || !visible(points[wrist])) continue;
+    const e = at(elbow), w = at(wrist);
+    // start a little past the elbow so a sleeve can still cover it
+    arms.push([lerp(e,w,.15), w], [w, visible(points[finger]) ? lerp(w,at(finger),1.6) : lerp(e,w,1.35)]);
+  }
+  const radius = span*.18;
+  const near = (p: Vec) => arms.some(([a,b]) => {
+    const dx=b.x-a.x, dy=b.y-a.y, t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/Math.max(1,dx*dx+dy*dy)));
+    return Math.hypot(p.x-a.x-dx*t, p.y-a.y-dy*t) <= radius;
+  });
+  for (let i=0;i<width*height;i++) {
+    if (!out[i*4+3] || out[i*4] !== 255) continue;
+    if (!near({ x: i%width, y: Math.floor(i/width) })) out[i*4+3] = 0;
+  }
+  return out;
+}
+
+/** How far to move towards the newest pose this frame. Tracking noise on a still body is
+ * damped hard so the garment does not shake; real movement is followed quickly. */
+export function followAmount(previous: Rig, next: Rig): number {
+  const span = Math.max(1, length(next.leftShoulder, next.rightShoulder));
+  const moved = (["leftShoulder","rightShoulder","leftHip","rightHip"] as const).reduce((sum, key) => sum + length(previous[key], next[key]), 0) / 4;
+  return Math.max(.12, Math.min(.85, moved / (span * .12)));
+}

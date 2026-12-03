@@ -74,6 +74,8 @@ export function detectStart(msg: string, saved: SavedPrefs = {}): Start | null {
   const named = namedIn(rest);
   const comparing = RE.compare.test(lower);
   if (named.length === 1 && !comparing) return null; // a question about one product: existing flow
+  // two named products and no budget: show the comparison straight away instead of asking questions
+  if (comparing && named.length >= 2 && !range) return null;
   if (!range && !comparing && !NEED.test(lower)) return null; // plain "show yoga pants": existing listing
   if (cats.length > 1) return { kind: "ask-profile", options: cats.map((c) => profileByCategory(c)!).map((p) => ({ id: p.id, label: p.noun.charAt(0).toUpperCase() + p.noun.slice(1) })) };
 

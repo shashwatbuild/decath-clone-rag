@@ -1,0 +1,219 @@
+1
+00:00:00,350 --> 00:00:00,728
+Hey!
+
+2
+00:00:00,728 --> 00:00:04,698
+So, imagine you want to start a new sport.
+
+3
+00:00:04,698 --> 00:00:06,210
+What do you buy?
+
+4
+00:00:06,210 --> 00:00:07,817
+Will it suit you?
+
+5
+00:00:07,817 --> 00:00:09,896
+Is it worth the money?
+
+6
+00:00:09,896 --> 00:00:15,000
+Let me show you an app that actually helps you decide.
+
+7
+00:00:15,850 --> 00:00:19,672
+First, the basics, and they feel like a real app.
+
+8
+00:00:19,672 --> 00:00:26,303
+You scroll the home screen, open a product, choose your size, and add it to the cart.
+
+9
+00:00:26,303 --> 00:00:29,579
+Then you review everything before you pay.
+
+10
+00:00:29,579 --> 00:00:32,933
+It's a demo wallet, so no real money moves.
+
+11
+00:00:33,783 --> 00:00:36,018
+Now, the exciting part.
+
+12
+00:00:36,018 --> 00:00:39,903
+Open your camera, and the app finds you.
+
+13
+00:00:39,903 --> 00:00:41,361
+Tap a colour...
+
+14
+00:00:41,361 --> 00:00:44,372
+and the T-shirt on you changes.
+
+15
+00:00:44,372 --> 00:00:44,761
+Red.
+
+16
+00:00:44,761 --> 00:00:45,829
+Royal blue.
+
+17
+00:00:45,829 --> 00:00:46,412
+Black.
+
+18
+00:00:46,412 --> 00:00:46,995
+Green.
+
+19
+00:00:46,995 --> 00:00:51,464
+This is the experience we're building towards.
+
+20
+00:00:51,464 --> 00:00:58,167
+What you see here is a concept visual, rendered on a catalogue photo.
+
+21
+00:00:59,017 --> 00:00:59,804
+Confused?
+
+22
+00:00:59,804 --> 00:01:00,591
+Just ask.
+
+23
+00:01:00,591 --> 00:01:04,963
+Watch: I type, how do I choose a badminton racket?
+
+24
+00:01:04,963 --> 00:01:09,336
+In a moment, there's a clear answer, with numbered
+
+25
+00:01:09,336 --> 00:01:14,233
+sources you can open, and matching products right below.
+
+26
+00:01:15,083 --> 00:01:17,305
+Can't choose between two?
+
+27
+00:01:17,305 --> 00:01:20,148
+Type, compare BR 100 and BR 160.
+
+28
+00:01:20,148 --> 00:01:23,524
+You get a pick, the reason for it, the
+
+29
+00:01:23,524 --> 00:01:27,967
+key differences, and the full table, side by side.
+
+30
+00:01:28,817 --> 00:01:30,362
+Here's my favourite.
+
+31
+00:01:30,362 --> 00:01:33,838
+I say, build me a badminton kit under ₹5,000.
+
+32
+00:01:33,838 --> 00:01:39,478
+It asks only what matters, shows what fits that budget, lets you compare,
+
+33
+00:01:39,478 --> 00:01:44,500
+and then builds your kit around the things you don't already own.
+
+34
+00:01:45,350 --> 00:01:47,878
+Don't want to spend it all today?
+
+35
+00:01:47,878 --> 00:01:53,548
+Choose your sport and budget, and the buying plan spreads it week by week.
+
+36
+00:01:53,548 --> 00:01:56,000
+Add the first item with one tap.
+
+37
+00:01:56,850 --> 00:02:01,858
+You can also plan your next adventure, tick off the gear you already have,
+
+38
+00:02:01,858 --> 00:02:06,933
+and even save how a T-shirt actually fitted you, so next time you remember.
+
+39
+00:02:07,783 --> 00:02:11,540
+In the Gear Lab, change the scenario, say, a bigger
+
+40
+00:02:11,540 --> 00:02:16,033
+challenge, and watch the costs and the essential gear update.
+
+41
+00:02:16,883 --> 00:02:22,906
+And all of this works on desktop as well, with a layout made for a big screen.
+
+42
+00:02:22,906 --> 00:02:26,767
+Search, product pages, planning, and the Gear Lab.
+
+43
+00:02:27,617 --> 00:02:32,030
+From a business point of view, it's all about confidence.
+
+44
+00:02:32,030 --> 00:02:37,993
+Less hesitation, useful kits, quicker answers to common questions, and trust.
+
+45
+00:02:37,993 --> 00:02:43,800
+Of course, these are goals, and we'd still measure them with real shoppers.
+
+46
+00:02:44,650 --> 00:02:47,484
+Look at what you get in one app.
+
+47
+00:02:47,484 --> 00:02:48,636
+Ask anything.
+
+48
+00:02:48,636 --> 00:02:50,496
+Compare side by side.
+
+49
+00:02:50,496 --> 00:02:53,242
+Build a kit within your budget.
+
+50
+00:02:53,242 --> 00:02:55,722
+See the look before you buy.
+
+51
+00:02:55,722 --> 00:03:02,010
+Plan it week by week, remember your fit, and check out with confidence.
+
+52
+00:03:02,010 --> 00:03:04,933
+All of it, in one smooth journey.
+
+53
+00:03:05,783 --> 00:03:07,142
+So that's it.
+
+54
+00:03:07,142 --> 00:03:11,742
+Ask, compare, plan, and buy with confidence.
+
+55
+00:03:11,742 --> 00:03:13,833
+Thanks for watching!

@@ -5,3 +5,14 @@ __pycache__/
 node_modules/
 .local/
 output/
+
+# editor, shell and design-tool leftovers
+.vscode/
+.superdesign/
+*.omp.cache
+omp.cache
+init.*.zsh
+
+# video drafts and voice samples (the published cut is docs/demo/product-demo.mp4)
+docs/demo/launch-video*
+docs/demo/voice-samples/

@@ -23,6 +23,7 @@ import { parsePlanRequest } from "@/lib/plan";
 import { kitChip, kitOffer } from "@/lib/kitSuggest";
 import Sources from "@/components/Sources";
 import { isExplanation } from "@/lib/rag/rewrite";
+import { isTryOnCommand } from "@/lib/rag/questions";
 import { useChatMemory } from "@/lib/chat/memory";
 
 const SAVED_KEY = "dc.briefs";
@@ -227,7 +228,7 @@ function ChatInner() {
     if (/\b(plan my next adventure|adventure planner|plan an adventure)\b/i.test(msg)) { router.push("/adventures"); return; }
     if (/\b(try a sport|try the sport|trial session)\b/i.test(msg)) { router.push("/try-sport"); return; }
     if (/\b(fit memor(?:y|ies)|remember my fit|fit wardrobe)\b/i.test(msg)) { router.push("/fit"); return; }
-    if (/\b(try on|try-on|outfit preview|camera preview)\b/i.test(msg)) { router.push("/try-on"); return; }
+    if (isTryOnCommand(msg)) { router.push("/try-on"); return; }
 
     if (/\b(gear lab|future self|virtual expedition|rehearsal|evidence contract|buy less|team kit|gear history|fit community)\b/i.test(msg)) {
       const tab = /rehearsal|expedition/i.test(msg) ? "rehearsal" : /team/i.test(msg) ? "team" : /buy less/i.test(msg) ? "advocate" : /history/i.test(msg) ? "gear" : /community/i.test(msg) ? "community" : /evidence/i.test(msg) ? "evidence" : "future";
@@ -349,17 +350,14 @@ function ChatInner() {
 
   return (
     <main className="chat-screen flex min-h-0 w-full flex-col h-[var(--app-h)] overflow-hidden bg-white">
-      <header className="bg-brand text-white flex items-center gap-3 px-5 py-5 shrink-0">
+      <header className="bg-brand text-white flex items-center gap-2.5 px-4 py-2 shrink-0">
         <span className="relative shrink-0">
-          <DecathlonMark className="w-11 h-9 text-white" />
-          <span className="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-[#4caf50] ring-2 ring-white" />
+          <DecathlonMark className="w-8 h-6 text-white" />
+          <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-[#4caf50] ring-2 ring-white" />
         </span>
-        <div className="min-w-0">
-          <p className="font-semibold tracking-tight text-[18px]">Decathlon chat assistant</p>
-          <p className="text-[13px] opacity-90">Product advice, backed by catalogue facts</p>
-        </div>
-        <button onClick={() => { clearChat(); router.push("/"); }} className="ml-auto min-h-11 px-3 rounded-lg text-[12px] border border-white/30" aria-label="End chat and clear conversation">End chat</button>
-        <button onClick={() => router.back()} className="p-1" aria-label="Close chat"><IconClose className="w-7 h-7" /></button>
+        <p className="min-w-0 truncate font-semibold tracking-tight text-[16px]">Decathlon chat assistant</p>
+        <button onClick={() => { clearChat(); router.push("/"); }} className="ml-auto shrink-0 whitespace-nowrap min-h-11 px-1 text-[13px] text-white/90" aria-label="End chat and clear conversation">End chat</button>
+        <button onClick={() => router.back()} className="shrink-0 grid place-items-center w-8 min-h-11" aria-label="Close chat"><IconClose className="w-5 h-5" /></button>
       </header>
 
       {memoryError && <p role="status" className="lab-notice mx-3 my-2">{memoryError}</p>}
@@ -412,12 +410,12 @@ function ChatInner() {
       <form onSubmit={(e) => { e.preventDefault(); send(input); }} className="shrink-0 border-t border-line px-4 pt-4 pb-3 bg-white lg:mx-0 lg:max-w-none lg:w-full lg:px-6">
         <div className="flex items-center gap-3">
           <Link href="/" aria-label="Home" className="text-[#555]"><IconHome className="w-8 h-8" /></Link>
-          <input aria-label="Message the shopping assistant" enterKeyHint="send" value={input} onChange={(e) => setInput(e.target.value)} maxLength={1000} placeholder="Type or speak your message"
+          <input aria-label="Message the shopping assistant" enterKeyHint="send" value={input} onChange={(e) => setInput(e.target.value)} maxLength={1000} placeholder="Type a message"
             className="flex-1 min-w-0 border border-[#ccc] rounded-full px-5 py-3.5 text-[16px] outline-none focus:border-brand" />
           <VoiceButton disabled={busy} onText={(t) => setInput((cur) => (cur ? cur + " " : "") + t)} />
           <button type="submit" disabled={!input.trim() || busy} aria-label="Send" className="text-brand disabled:text-[#aaa]"><IconSend className="w-8 h-8" /></button>
         </div>
-        <p className="text-center text-[13px] text-[#888] mt-3">{source === "claude" ? "Powered by Claude + product RAG" : source === "gemini" ? "Powered by Gemini + product RAG" : source === "offline" ? "Catalogue answers · AI is busy right now" : "Powered by product RAG"}</p>
+        {source === "offline" && <p className="text-center text-[12px] text-[#888] mt-2">AI is busy, showing catalogue answers</p>}
       </form>
     </main>
   );

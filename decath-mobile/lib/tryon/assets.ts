@@ -6,6 +6,10 @@ export const FITTING_ASSETS: Record<string, { image: number; flat?: boolean }> =
   "8667940": { image: 0 },
   "8488034": { image: 0 },
   "8978072": { image: 2 },
+  "8858600": { image: 0 },
+  "8882446": { image: 0 },
+  "8941360": { image: 0 },
+  "8970014": { image: 0 },
 };
 export const DEFAULT_FITTING_PRODUCT = "8644134";
 export const supportsFitting = (id: string) => !!FITTING_ASSETS[id];

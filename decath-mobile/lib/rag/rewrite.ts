@@ -93,6 +93,13 @@ export function rewrite(message: string, history: Turn[], focusName?: string): R
     notes.push("Store question: the store policies are preferred");
   }
 
+  // "if it does not fit, can I return it?" is a returns question: words like "try" and "fit" must not outrank that
+  if (/\b(can|could|may|how (do|can) (i|we))\b[^.?!]*\b(return|refund|exchange)\b/i.test(message)) {
+    query = "return and exchange policy";
+    topic = "store";
+    notes.push("Searching the return policy (the question asks about returning or exchanging)");
+  }
+
   // "how do I find my size" loses "find" as a stop word and becomes just "size": say what is meant
   if (/\b(find|know|get|which|what)\b.{0,12}\bsize\b|\bsize (guide|finder|chart)\b/i.test(message) && !/size finder/i.test(query)) {
     query = `${query} size finder`;

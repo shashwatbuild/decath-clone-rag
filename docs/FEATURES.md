@@ -18,7 +18,7 @@ This inventory describes implemented features. “Benefit” explains the intend
 | Buy less | Suggests reuse, inspection, maintenance, deferral and checking borrowing. | Consider alternatives to new purchases. |
 | Multi-query RAG | Decomposes queries, filters sources by activity and fuses hybrid results. Technical traces remain in the API. | Read focused source evidence without technical clutter. |
 | Shared validated state | Common brief across tools; local persistence, import/export/reset and cross-tab updates. | Keep desktop/mobile interactions consistent. |
-| Live outfit preview | Six curated photographic tops, pose-driven textured torso mesh, skin/hair foreground occlusion, a worker and original-camera comparison. | See the real product texture over your tracked body without uploading camera frames. |
+| Live outfit preview | Ten curated T-shirts and tank tops (camera or uploaded photo), pose-driven textured torso mesh, skin/hair foreground occlusion, a worker and original-camera comparison. | See the real product texture over your tracked body without uploading camera frames. |
 | Camera fallback | Camera-off welcome, explicit asset errors, shoulder-based length estimate and tracking-loss suppression. | Avoid a fake floating shirt when no body is tracked; understand estimated alignment. |
 
 [Implementation, supported products, privacy and practical limits →](GEAR_LAB.md)
