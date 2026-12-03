@@ -6,11 +6,27 @@
 
 ### A sports shopping app that helps you **decide**, not just browse.
 
-[▶️ Watch the demo](https://youtu.be/sGDddZ8F5bQ) · [🌐 Live app](https://decath-clone-rag.vercel.app) · [😕 Problem](#-the-problem) · [💡 Solution](#-what-we-built) · [🛠️ Tech](#️-how-we-built-it)
+<a href="https://decath-clone-rag.vercel.app"><img src="https://img.shields.io/badge/%F0%9F%9A%80_LIVE_DEMO-Open_the_app-3643BA?style=for-the-badge" alt="Live demo: open the app" height="46" /></a>
+&nbsp;
+<a href="https://youtu.be/sGDddZ8F5bQ"><img src="https://img.shields.io/badge/%E2%96%B6%EF%B8%8F_VIDEO-Watch_on_YouTube-FF0000?style=for-the-badge" alt="Watch the video on YouTube" height="46" /></a>
+
+### 👉 **Live demo: [decath-clone-rag.vercel.app](https://decath-clone-rag.vercel.app)**
+
+[😕 Problem](#-the-problem) · [💡 Solution](#-what-we-built) · [🛠️ Tech](#️-how-we-built-it)
 
 *Personal portfolio project. Not affiliated with or endorsed by Decathlon.*
 
 </div>
+
+## 🚀 Try it now
+
+| Page | Link |
+|---|---|
+| 🏠 Store | [Home](https://decath-clone-rag.vercel.app) |
+| 🤖 Assistant | [Chat](https://decath-clone-rag.vercel.app/chat) |
+| 👕 Fitting room | [Try-on](https://decath-clone-rag.vercel.app/try-on) |
+| 🗓️ Buying plan | [Plan](https://decath-clone-rag.vercel.app/plan) |
+| 🧪 Gear Lab | [Lab](https://decath-clone-rag.vercel.app/lab) |
 
 ## 🎬 Watch the demo
 
