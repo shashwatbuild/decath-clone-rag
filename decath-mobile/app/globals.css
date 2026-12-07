@@ -883,9 +883,9 @@ button:disabled { cursor: not-allowed; }
 @media (min-width:640px) and (max-width:1023px) { .mobile-tabbar { padding-bottom:20px; } }
 @media (min-width:1024px) { .mobile-tabbar { display:none; } }
 @media (max-width:1023px) {
-  /* room for the tab bar; the assistant has its own tab there, so the floating button is not needed */
+  /* room for the tab bar, with the floating chat button sitting just above it */
   body:has(.mobile-tabbar) main { padding-bottom:96px; }
-  body:has(.mobile-tabbar) .chat-fab { display:none; }
+  body:has(.mobile-tabbar) .chat-fab { bottom:88px; }
   .experience-nav { width:100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; }
   .experience-nav a { white-space:nowrap; padding:8px 4px; font-size:13px; min-height:44px; }
   .experience-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
