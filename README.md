@@ -22,7 +22,7 @@
 
 <div align="center">
 
-<a href="https://decath-clone-rag.vercel.app/m"><img src="docs/demo/app-demo.gif" width="360" alt="Phone walkthrough of the app: home screen, the assistant answering with sources, the buying plan and the fitting room" /></a>
+<a href="https://decath-clone-rag.vercel.app/m"><img src="docs/demo/app-demo.webp" width="360" alt="Phone walkthrough of the app: home screen, the assistant answering with sources, the buying plan and the fitting room" /></a>
 
 **Home → Ask the assistant → Plan your purchases → Fitting room**
 
@@ -93,9 +93,9 @@ These are industry-wide figures, not sports-only. Carts are abandoned for many r
 
 | Home | Assistant | Buying plan | Fitting room |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/app-home.jpg" width="200" alt="Mobile home screen" /> | <img src="docs/screenshots/app-assistant.jpg" width="200" alt="Assistant answering with sources" /> | <img src="docs/screenshots/app-buying-plan.jpg" width="200" alt="Week by week buying plan" /> | <img src="docs/screenshots/app-fitting-room.jpg" width="200" alt="Fitting room with size selection" /> |
+| <img src="docs/screenshots/phone-home.webp" width="200" alt="Mobile home screen" /> | <img src="docs/screenshots/phone-assistant.webp" width="200" alt="Assistant answering with sources" /> | <img src="docs/screenshots/phone-plan.webp" width="200" alt="Week by week buying plan" /> | <img src="docs/screenshots/phone-fitting.webp" width="200" alt="Fitting room with size selection" /> |
 
-<img src="docs/screenshots/app-desktop.jpg" width="1000" alt="Desktop home page" />
+<a href="https://decath-clone-rag.vercel.app"><img src="docs/demo/desktop-demo.webp" width="1000" alt="Desktop walkthrough in a browser window: home page, badminton listing, assistant and buying plan" /></a>
 
 ---
 
