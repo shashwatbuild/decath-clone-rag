@@ -18,6 +18,16 @@
 
 </div>
 
+## 📱 See it in action
+
+<div align="center">
+
+<a href="https://decath-clone-rag.vercel.app/m"><img src="docs/demo/app-demo.gif" width="360" alt="Phone walkthrough of the app: home screen, the assistant answering with sources, the buying plan and the fitting room" /></a>
+
+**Home → Ask the assistant → Plan your purchases → Fitting room**
+
+</div>
+
 ## 🚀 Try it now
 
 | Page | Link |

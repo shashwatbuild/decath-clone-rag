@@ -34,20 +34,134 @@ body {
   box-shadow: 0 0 24px rgba(0, 0, 0, 0.08);
 }
 
-/* ---------- Phone frame (laptop / desktop) ---------- */
+/* ---------- Phone device (used by the tablet frame and by the /m preview) ---------- */
+
+.device-backdrop {
+  background:
+    radial-gradient(rgba(54, 67, 186, 0.09) 1px, transparent 1.5px) 0 0 / 22px 22px,
+    radial-gradient(700px 520px at 14% 12%, #d5d9ff 0%, transparent 65%),
+    radial-gradient(680px 520px at 88% 24%, #d3f1f6 0%, transparent 62%),
+    radial-gradient(820px 560px at 62% 104%, #eadcff 0%, transparent 62%),
+    #f3f4fa;
+}
+
+.phone {
+  --bezel: 4px;
+  --status-h: 44px;
+  --phone-h: 868px;
+  position: relative;
+  flex-shrink: 0;
+  width: calc(390px + 2 * var(--bezel));
+  height: var(--phone-h);
+  padding: var(--bezel);
+  border-radius: 54px;
+  background: #050507;
+  /* thin titanium rim, then a soft two-layer shadow */
+  box-shadow:
+    0 0 0 1px #2b2d34,
+    0 0 0 2.5px #b9bdc9,
+    0 0 0 3.5px #63666f,
+    0 44px 80px -24px rgba(30, 36, 100, 0.45),
+    0 18px 36px -18px rgba(0, 0, 0, 0.35);
+}
+
+/* side buttons */
+.phone-btn {
+  position: absolute;
+  width: 3px;
+  background: linear-gradient(180deg, #c6cad4, #70737d 45%, #aeb2bd);
+}
+.phone-btn-action, .phone-btn-vol-up, .phone-btn-vol-down { left: -6px; border-radius: 2px 0 0 2px; }
+.phone-btn-action { top: 124px; height: 28px; }
+.phone-btn-vol-up { top: 176px; height: 54px; }
+.phone-btn-vol-down { top: 240px; height: 54px; }
+.phone-btn-power { right: -6px; top: 202px; height: 86px; border-radius: 0 2px 2px 0; }
+
+.phone-screen {
+  position: relative;
+  height: 100%;
+  border-radius: 50px;
+  overflow: hidden;
+  /* clip transformed children to the rounded screen too (overflow+radius alone leaks a corner in Chrome) */
+  clip-path: inset(0 round 50px);
+  isolation: isolate;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.status-bar {
+  position: relative;
+  height: var(--status-h);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 28px 0 38px;
+  background: #fff;
+  color: #101010;
+  z-index: 2;
+}
+.status-time {
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.2px;
+  min-width: 48px;
+}
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dynamic-island {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 108px;
+  height: 30px;
+  border-radius: 20px;
+  background: #000;
+}
+/* camera lens */
+.dynamic-island::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  right: 11px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #3a4a7a 0 12%, #10162b 35%, #05060a 70%);
+}
+
+.home-indicator {
+  position: absolute;
+  bottom: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 128px;
+  height: 4px;
+  border-radius: 3px;
+  background: #101010;
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* ---------- Phone frame around the app (tablets) ---------- */
 
 @media (max-width: 639px) {
   /* Real phones: no device chrome, the app is the screen */
   .stage,
-  .phone,
-  .phone-screen,
-  .phone-viewport,
-  .phone-scroll {
+  .stage .phone,
+  .stage .phone-screen,
+  .stage .phone-viewport,
+  .stage .phone-scroll {
     display: contents;
   }
-  .phone-btn,
-  .status-bar,
-  .home-indicator {
+  .stage .phone-btn,
+  .stage .status-bar,
+  .stage .home-indicator {
     display: none;
   }
 }
@@ -63,92 +177,16 @@ body {
     height: 100dvh;
     display: grid;
     place-items: center;
-    background:
-      radial-gradient(1200px 600px at 20% 10%, #e6e8f8 0%, transparent 60%),
-      radial-gradient(900px 500px at 85% 90%, #dfe9f3 0%, transparent 55%),
-      #eef0f4;
   }
 
-  .phone {
-    --bezel: 12px;
-    --status-h: 50px;
-    --phone-h: min(868px, calc(100dvh - 40px));
-    position: relative;
-    width: 414px;
-    height: var(--phone-h);
-    padding: var(--bezel);
-    border-radius: 62px;
-    background: #121214;
-    box-shadow:
-      0 0 0 2px #45454a,
-      0 0 0 5px #1b1b1d,
-      0 40px 90px rgba(20, 24, 60, 0.35),
-      0 12px 30px rgba(0, 0, 0, 0.2);
-  }
-
-  /* side buttons */
-  .phone-btn {
-    position: absolute;
-    width: 4px;
-    background: #2a2a2d;
-    border-radius: 2px;
-  }
-  .phone-btn-action { left: -7px; top: 120px; height: 30px; }
-  .phone-btn-vol-up { left: -7px; top: 175px; height: 56px; }
-  .phone-btn-vol-down { left: -7px; top: 243px; height: 56px; }
-  .phone-btn-power { right: -7px; top: 200px; height: 90px; }
-
-  .phone-screen {
-    position: relative;
-    height: 100%;
-    border-radius: 50px;
-    overflow: hidden;
-    /* clip transformed children to the rounded screen too (overflow+radius alone leaks a corner in Chrome) */
-    clip-path: inset(0 round 50px);
-    isolation: isolate;
-    background: #fff;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .status-bar {
-    position: relative;
-    height: var(--status-h);
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 6px 30px 0 40px;
-    background: #fff;
-    color: #101010;
-    z-index: 2;
-  }
-  .status-time {
-    font-weight: 600;
-    font-size: 16px;
-    letter-spacing: -0.2px;
-    min-width: 48px;
-  }
-  .status-icons {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .dynamic-island {
-    position: absolute;
-    top: 11px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 122px;
-    height: 35px;
-    border-radius: 20px;
-    background: #000;
+  .stage .phone {
+    --phone-h: min(868px, calc(100dvh - 24px));
   }
 
   /* The phone's screen area. transform makes it the containing block for position:fixed children,
      so bottom bars, sheets, the chat button and toasts stay pinned inside the phone. It does NOT
      scroll itself (a scrolling containing block would drag "fixed" bars along with the content). */
-  .phone-viewport {
+  .stage .phone-viewport {
     --app-h: calc(var(--phone-h) - 2 * var(--bezel) - var(--status-h));
     position: relative;
     flex: 1;
@@ -156,28 +194,15 @@ body {
     overflow: hidden;
     transform: translateZ(0);
   }
-  .phone-scroll {
+  .stage .phone-scroll {
     height: 100%;
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: none;
   }
-  .phone-scroll::-webkit-scrollbar {
+  .stage .phone-scroll::-webkit-scrollbar {
     display: none;
-  }
-
-  .home-indicator {
-    position: absolute;
-    bottom: 8px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 136px;
-    height: 5px;
-    border-radius: 3px;
-    background: #101010;
-    z-index: 100;
-    pointer-events: none;
   }
 
   .app-shell {
@@ -242,19 +267,19 @@ body {
     background: #fff;
   }
   .stage,
-  .phone,
-  .phone-screen,
-  .phone-viewport,
-  .phone-scroll {
+  .stage .phone,
+  .stage .phone-screen,
+  .stage .phone-viewport,
+  .stage .phone-scroll {
     display: contents;
   }
-  .phone-btn,
-  .status-bar,
-  .home-indicator {
+  .stage .phone-btn,
+  .stage .status-bar,
+  .stage .home-indicator {
     display: none;
   }
   /* display: contents still passes custom properties down, so reset the screen height explicitly */
-  .phone-viewport {
+  .stage .phone-viewport {
     --app-h: 100dvh;
   }
   .app-shell {
@@ -606,8 +631,8 @@ body {
 .mobile-preview-sizing button { display:grid; place-items:center; width:40px; height:40px; border-radius:8px; color:var(--color-brand); font-size:23px; cursor:pointer; }
 .mobile-preview-sizing button:hover:not(:disabled) { background:var(--color-brand-soft); }
 .mobile-preview-sizing button:disabled { opacity:.35; cursor:default; }
-.mobile-preview-sizing span { min-width:52px; text-align:center; font-size:13px; color:var(--color-muted); font-variant-numeric:tabular-nums; }
-.mobile-preview-stage { display:flex; justify-content:center; align-items:center; min-height:calc(100dvh - 80px); width:100%; padding:20px 24px 56px; }
+.mobile-preview-sizing button.mobile-preview-fit { width:auto; min-width:52px; font-size:13px; color:var(--color-muted); font-variant-numeric:tabular-nums; }
+.mobile-preview-stage { display:flex; justify-content:center; align-items:center; min-height:calc(100dvh - 80px); width:100%; padding:4px 24px 20px; }
 
 /* Sports companion: interactive planning, trials and fit memories. */
 .experience-page { background:#f7f8fa; min-height:var(--app-h); padding-bottom:64px; }
